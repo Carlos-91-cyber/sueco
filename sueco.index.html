@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Class: Pronunciación del Sueco · Å Ä Ö · SJ TJ KJ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul-sueco: #004b87;
+            --azul-claro: #e6f0fa;
+            --amarillo-sueco: #ffcd00;
+            --amarillo-claro: #fff5d6;
+            --rojo-sueco: #b11d1d;
+            --gris-nordico: #2e3b4e;
+            --beige-nordico: #f9f5f0;
+            --texto-oscuro: #1a2a3a;
+            --texto-claro: #f5f5f5;
+            --exito: #2e7d32;
+            --error: #c62828;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #002b4f 0%, #1a5f8a 100%);
+            min-height: 100vh;
+            padding: 30px;
+            color: #1e2e3e;
+        }
+
+        .master-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--beige-nordico);
+            border-radius: 40px 40px 30px 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 30, 50, 0.5);
+            position: relative;
+        }
+
+        /* ===== PORTADA ÉPICA CON ESTILO NÓRDICO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-sueco) 0%, #002b4f 40%, var(--amarillo-sueco) 100%);
+            color: white;
+            padding: 100px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--amarillo-sueco);
+        }
+
+        .hero::before {
+            content: 'Å Ä Ö SJ TJ KJ SK STJ SCH';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            font-size: 8em;
+            color: rgba(255, 255, 255, 0.08);
+            white-space: nowrap;
+            transform: rotate(-3deg) scale(1.2);
+            pointer-events: none;
+            font-weight: 800;
+            letter-spacing: 15px;
+            font-family: 'Arial Unicode MS', 'Times New Roman', serif;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            text-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 2;
+            font-weight: 900;
+        }
+
+        .hero .sub {
+            font-size: 2em;
+            margin-bottom: 40px;
+            font-weight: 300;
+            background: rgba(0, 0, 0, 0.3);
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 60px;
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--amarillo-sueco);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            background: rgba(255, 205, 0, 0.2);
+            border: 2px solid var(--amarillo-sueco);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge:hover {
+            background: var(--amarillo-sueco);
+            color: var(--azul-sueco);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 205, 0, 0.4);
+        }
+
+        .badge i { margin-right: 10px; font-style: normal; }
+
+        /* ===== ELEMENTOS DECORATIVOS SUECOS ===== */
+        .elk-silhouette {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            opacity: 0.2;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="white" d="M50 20 L60 40 L70 35 L75 45 L70 55 L60 60 L50 70 L40 60 L30 55 L25 45 L30 35 L40 40 Z" /></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        /* ===== NAVEGACIÓN FLOTANTE ===== */
+        .nav-float {
+            background: rgba(0, 75, 135, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 20px 50px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 3px solid var(--amarillo-sueco);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-float a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 12px 24px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid transparent;
+        }
+
+        .nav-float a:hover {
+            background: var(--amarillo-sueco);
+            color: var(--azul-sueco);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content {
+            padding: 70px 60px;
+            background: var(--beige-nordico);
+        }
+
+        /* ===== TÍTULOS DE SECCIÓN ===== */
+        .section-title {
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            padding-left: 25px;
+            border-left: 12px solid var(--amarillo-sueco);
+            color: var(--azul-sueco);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            background: var(--amarillo-sueco);
+            color: var(--azul-sueco);
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5em;
+        }
+
+        /* ===== PLAN SEMANAL MEJORADO ===== */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 15px;
+            margin: 50px 0;
+        }
+
+        .week-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 40, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-bottom: 6px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .week-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--amarillo-sueco), var(--azul-sueco), var(--amarillo-sueco));
+        }
+
+        .week-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(0, 75, 135, 0.3);
+        }
+
+        .week-day {
+            font-size: 2.2em;
+            font-weight: 900;
+            color: var(--azul-sueco);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .week-topic {
+            font-weight: 700;
+            color: var(--rojo-sueco);
+            margin: 15px 0 10px;
+            font-size: 1.2em;
+        }
+
+        .week-desc {
+            font-size: 0.9em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ===== TARJETAS DE ACTIVIDAD ===== */
+        .actividad {
+            margin-bottom: 70px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .actividad:hover {
+            box-shadow: 0 30px 70px rgba(0, 75, 135, 0.25);
+        }
+
+        .act-header {
+            padding: 30px 40px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .act-num {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8em;
+            font-weight: 900;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: var(--azul-sueco);
+            border: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .act-title h3 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .act-title p {
+            opacity: 0.9;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .act-body {
+            padding: 50px;
+            background: white;
+        }
+
+        /* Colores por actividad - esquema sueco */
+        .act1 { background: linear-gradient(135deg, var(--azul-sueco), #002b4f); color: white; }
+        .act2 { background: linear-gradient(135deg, var(--amarillo-sueco), #e6b800); color: var(--azul-sueco); }
+        .act3 { background: linear-gradient(135deg, var(--rojo-sueco), #8b0000); color: white; }
+        .act4 { background: linear-gradient(135deg, var(--gris-nordico), #1f2a36); color: white; }
+        .act5 { background: linear-gradient(135deg, #1a7a5c, #0d4d3a); color: white; }
+
+        .act2 .act-num, .act2 .act-title h3, .act2 .act-title p { color: var(--azul-sueco); }
+        .act3 .act-num { color: var(--rojo-sueco); }
+        .act4 .act-num { color: var(--gris-nordico); }
+        .act5 .act-num { color: #1a7a5c; }
+
+        /* ===== TABLAS ÉPICAS ===== */
+        .letter-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 1em;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter-table th {
+            background: var(--azul-sueco);
+            color: white;
+            padding: 18px 20px;
+            font-weight: 700;
+            font-size: 1.1em;
+            text-align: left;
+        }
+
+        .letter-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: middle;
+            background: white;
+        }
+
+        .letter-table tr:hover td {
+            background: var(--azul-claro);
+        }
+
+        .swedish-letter {
+            font-family: 'Arial Unicode MS', 'Times New Roman', serif;
+            font-size: 2.8em;
+            font-weight: bold;
+            color: var(--azul-sueco);
+            display: block;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .translit {
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            color: var(--azul-sueco);
+        }
+
+        .ipa {
+            background: var(--azul-claro);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            color: var(--azul-sueco);
+            font-weight: 600;
+        }
+
+        /* ===== TARJETAS DE PARES MÍNIMOS ===== */
+        .pair-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .pair-card {
+            background: #f8f4e9;
+            border-left: 8px solid var(--amarillo-sueco);
+            padding: 25px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .pair-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(255, 205, 0, 0.2);
+        }
+
+        .pair-item {
+            text-align: center;
+        }
+
+        .pair-swedish {
+            font-size: 2.8em;
+            font-weight: bold;
+            color: var(--azul-sueco);
+            font-family: 'Arial Unicode MS', serif;
+        }
+
+        .pair-translit {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .pair-meaning {
+            font-size: 0.9em;
+            color: var(--rojo-sueco);
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .vs {
+            font-weight: 900;
+            color: var(--amarillo-sueco);
+            font-size: 1.8em;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== LABORATORIO FONÉTICO ===== */
+        .lab-box {
+            background: linear-gradient(145deg, #f0f7ff, #e6f0fa);
+            border: 3px solid var(--azul-sueco);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02), 0 10px 25px rgba(0, 50, 100, 0.1);
+        }
+
+        .lab-box h4 {
+            color: var(--azul-sueco);
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .lab-box h4::before {
+            content: '🧪';
+            font-size: 1.2em;
+        }
+
+        .audio-sim {
+            background: var(--azul-sueco);
+            color: white;
+            border-radius: 40px;
+            padding: 15px 25px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .audio-sim:hover {
+            background: var(--amarillo-sueco);
+            color: var(--azul-sueco);
+            transform: scale(1.05);
+        }
+
+        .option-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid var(--azul-sueco);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-btn:hover {
+            background: var(--azul-sueco);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 75, 135, 0.4);
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: var(--exito);
+            color: var(--exito);
+        }
+
+        .option-btn.incorrect {
+            background: #f8d7da;
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        /* ===== PRUEBA DE LA VELA ===== */
+        .candle-test {
+            background: #2c1e1e;
+            border-radius: 25px;
+            padding: 30px;
+            margin: 30px 0;
+            color: #ffd966;
+            border-left: 8px solid #ffaa00;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .candle-test::before {
+            content: '🕯️';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 5em;
+            opacity: 0.2;
+        }
+
+        .candle-test h4 {
+            color: #ffaa00;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .candle-test p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .candle-btn {
+            background: #ffaa00;
+            color: #2c1e1e;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        .candle-btn:hover {
+            background: #ffc34d;
+            transform: scale(1.05);
+        }
+
+        /* ===== CONSEJOS Y ADVERTENCIAS ===== */
+        .tip {
+            background: #fff9e6;
+            border-left: 8px solid var(--amarillo-sueco);
+            padding: 22px 28px;
+            border-radius: 16px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            font-size: 1.1em;
+        }
+
+        .tip strong {
+            color: #856404;
+            font-size: 1.2em;
+        }
+
+        .warning {
+            background: #ffe6e6;
+            border-left-color: #dc3545;
+        }
+
+        .warning strong {
+            color: #721c24;
+        }
+
+        .swedish-example {
+            font-family: 'Arial Unicode MS', serif;
+            font-size: 2.2em;
+            color: var(--azul-sueco);
+            background: var(--azul-claro);
+            padding: 8px 18px;
+            border-radius: 12px;
+            display: inline-block;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        /* ===== TARJETAS DE SONIDOS ===== */
+        .sound-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid var(--azul-sueco);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .sound-title {
+            color: var(--azul-sueco);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .sound-desc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* ===== TRABALENGUAS SUECOS ===== */
+        .tongue-twister {
+            background: linear-gradient(135deg, var(--azul-claro), #ffffff);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px dashed var(--azul-sueco);
+            font-size: 1.3em;
+            text-align: center;
+            position: relative;
+        }
+
+        .tongue-twister::before {
+            content: '👅';
+            position: absolute;
+            left: -10px;
+            top: -10px;
+            font-size: 2em;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .tongue-sw {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--azul-sueco);
+            margin-bottom: 10px;
+        }
+
+        .tongue-meaning {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* ===== SOLUCIONARIO ===== */
+        .solutions {
+            background: linear-gradient(135deg, var(--azul-sueco), #002b4f);
+            color: white;
+            padding: 50px;
+            border-radius: 30px;
+            margin: 50px 0;
+        }
+
+        .solutions h3 {
+            color: var(--amarillo-sueco);
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .sol-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-radius: 16px;
+            border-left: 6px solid var(--amarillo-sueco);
+            backdrop-filter: blur(5px);
+        }
+
+        .sol-correct {
+            color: #a3ffa3;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* ===== REFERENCIAS A LIBROS ===== */
+        .refs {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            margin: 40px 0;
+            border: 3px solid var(--amarillo-sueco);
+        }
+
+        .ref-card {
+            background: #f9f5e8;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 20px;
+            border-left: 10px solid var(--azul-sueco);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .ref-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 35px rgba(0, 75, 135, 0.2);
+        }
+
+        .ref-card h4 {
+            color: var(--azul-sueco);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .ref-pages {
+            background: var(--amarillo-sueco);
+            color: var(--azul-sueco);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .yt-link {
+            display: inline-block;
+            background: #ff0000;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .yt-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.3);
+        }
+
+        /* ===== MARCAS DE PRONUNCIACIÓN ===== */
+        .stress {
+            font-weight: 900;
+            text-decoration: underline wavy var(--amarillo-sueco);
+        }
+
+        .no-stress {
+            color: #999;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--gris-nordico);
+            color: #aaa;
+            text-align: center;
+            padding: 50px;
+            font-size: 1.1em;
+        }
+
+        hr {
+            border: 3px solid var(--amarillo-sueco);
+            margin: 50px 0;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 1200px) {
+            .week-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .main-content { padding: 30px; }
+            .week-grid { grid-template-columns: repeat(2, 1fr); }
+            .act-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="master-container">
+
+    <!-- ===== HERO ÉPICO CON ESTILO SUECO ===== -->
+    <div class="hero">
+        <div class="elk-silhouette"></div>
+        <h1>🇸🇪 SVENSKA UTTAL</h1>
+        <div class="sub">MASTER CLASS: Å Ä Ö · SJ TJ KJ</div>
+        <div class="badge-container">
+            <span class="badge"><i>🔤</i> 3 VOCALES ÚNICAS</span>
+            <span class="badge"><i>🎭</i> SONIDO SJ (sj-ljudet)</span>
+            <span class="badge"><i>⚡</i> SONIDO TJ (tj-ljudet)</span>
+            <span class="badge"><i>🗣️</i> ENTONACIÓN NÓRDICA</span>
+            <span class="badge"><i>📖</i> BASADO EN: Rivstart, Form i fokus</span>
+        </div>
+    </div>
+
+    <!-- ===== NAVEGACIÓN FLOTANTE ===== -->
+    <div class="nav-float">
+        <a href="#plan">📅 PLAN SEMANAL</a>
+        <a href="#act1">1️⃣ Å Ä Ö</a>
+        <a href="#act2">2️⃣ SJ-LJUDET</a>
+        <a href="#act3">3️⃣ TJ/KJ-LJUDET</a>
+        <a href="#act4">4️⃣ PARES MÍNIMOS</a>
+        <a href="#act5">5️⃣ LABORATORIO</a>
+        <a href="#solutions">📌 RESPUESTAS</a>
+        <a href="#refs">📚 LIBROS</a>
+    </div>
+
+    <div class="main-content">
+
+        <!-- ===== PLAN DE ESTUDIO SEMANAL (7 DÍAS) ===== -->
+        <div class="weekly-section" id="plan">
+            <h2 class="section-title"><span>📅</span> PLAN DE INMERSIÓN: 7 DÍAS · 45 MIN DIARIOS</h2>
+            <div class="week-grid">
+                <div class="week-card">
+                    <div class="week-day">1</div>
+                    <div class="week-topic">Å (å)</div>
+                    <div class="week-desc">Sonido intermedio a/o · Práctica con "år", "båt", "gå"</div>
+                </div>
+                <div class="week-card">
+                    <div class="week-day">2</div>
+                    <div class="week-topic">Ä (ä)</div>
+                    <div class="week-desc">E abierta como en "egg" · "äta", "här", "läsa"</div>
+                </div>
+                <div class="week-card">
+                    <div class="week-day">3</div>
+                    <div class="week-topic">Ö (ö)</div>
+                    <div class="week-desc">Sonido redondeado · "öl", "söt", "höra"</div>
+                </div>
+                <div class="week-card">
+                    <div class="week-day">4</div>
+                    <div class="week-topic">SJ-LJUDET</div>
+                    <div class="week-desc">Sonido rasposo profundo · "sjö", "sjuk", "stjärna"</div>
+                </div>
+                <div class="week-card">
+                    <div class="week-day">5</div>
+                    <div class="week-topic">TJ/KJ-LJUDET</div>
+                    <div class="week-desc">Sonido suave como "huge" · "tjena", "kjol", "kök"</div>
+                </div>
+                <div class="week-card">
+                    <div class="week-day">6</div>
+                    <div class="week-topic">CONTRASTES</div>
+                    <div class="week-desc">SJ vs TJ · Å vs O · Ä vs E · Ö vs O</div>
+                </div>
+                <div class="week-card">
+                    <div class="week-day">7</div>
+                    <div class="week-topic">REPASO TOTAL</div>
+                    <div class="week-desc">Trabalenguas suecos · Grabación y autoevaluación</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ACTIVIDAD 1: LAS TRES VOCALES EXTRA (Å, Ä, Ö) ===== -->
+        <div class="actividad" id="act1">
+            <div class="act-header act1">
+                <div class="act-num">1</div>
+                <div class="act-title">
+                    <h3>🇸🇪 LAS TRES VOCALES EXTRA: Å, Ä, Ö</h3>
+                    <p>Sonidos que no existen en español · La puerta de entrada al sueco</p>
+                </div>
+            </div>
+            <div class="act-body">
+                <p>El sueco tiene 9 vocales, pero estas tres son las que más desafían a los hispanohablantes. No son solo una "a" con un círculo, son sonidos completamente diferentes.</p>
+
+                <table class="letter-table">
+                    <thead>
+                        <tr>
+                            <th>Vocal</th>
+                            <th>Nombre</th>
+                            <th>IPA</th>
+                            <th>Descripción articulatoria</th>
+                            <th>Como en español/inglés</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="swedish-letter">Å å</span></td>
+                            <td>å</td>
+                            <td class="ipa">/oː/ /ɔ/</td>
+                            <td>Sonido intermedio entre "o" y "a", profundo. Boca muy abierta, labios redondeados.</td>
+                            <td>Inglés "born", "four"</td>
+                            <td>år (año), båt (barco), gå (ir)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="swedish-letter">Ä ä</span></td>
+                            <td>ä</td>
+                            <td class="ipa">/ɛː/ /ɛ/</td>
+                            <td>E abierta, boca estirada como sonrisa, mandíbula baja.</td>
+                            <td>Inglés "egg", "bed"</td>
+                            <td>äta (comer), här (aquí), läsa (leer)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="swedish-letter">Ö ö</span></td>
+                            <td>ö</td>
+                            <td class="ipa">/øː/ /œ/</td>
+                            <td>Como decir "e" pero con labios redondeados fuertemente (posición de "o").</td>
+                            <td>Francés "lune", inglés "bird" (UK)</td>
+                            <td>öl (cerveza), söt (dulce), höra (oír)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="sound-card">
+                    <div class="sound-title">👄 Posición de los labios (descripción)</div>
+                    <div class="sound-desc">
+                        <div>
+                            <span class="swedish-example">Å</span>
+                            <p><strong>Labios:</strong> Muy redondeados y proyectados hacia adelante</p>
+                            <p><strong>Lengua:</strong> Retraída, parte posterior elevada</p>
+                            <p><strong>Mandíbula:</strong> Bastante abierta</p>
+                        </div>
+                        <div>
+                            <span class="swedish-example">Ä</span>
+                            <p><strong>Labios:</strong> Estirados lateralmente (como sonrisa)</p>
+                            <p><strong>Lengua:</strong> Plana, posición anterior</p>
+                            <p><strong>Mandíbula:</strong> Moderadamente abierta</p>
+                        </div>
+                        <div>
+                            <span class="swedish-example">Ö</span>
+                            <p><strong>Labios:</strong> Fuertemente redondeados (como para silbar)</p>
+                            <p><strong>Lengua:</strong> Posición de "e" pero labios de "o"</p>
+                            <p><strong>Mandíbula:</strong> Semiabierta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin: 30px 0 15px; color: var(--azul-sueco);">🔀 Pares mínimos: La diferencia es CRUCIAL</h4>
+                <div class="pair-grid">
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">a</span>
+                            <div class="pair-translit">/ɑː/</div>
+                            <div class="pair-meaning">(como español)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">å</span>
+                            <div class="pair-translit">/oː/</div>
+                            <div class="pair-meaning">(år - año)</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">e</span>
+                            <div class="pair-translit">/eː/</div>
+                            <div class="pair-meaning">(como español)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">ä</span>
+                            <div class="pair-translit">/ɛː/</div>
+                            <div class="pair-meaning">(äta - comer)</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">o</span>
+                            <div class="pair-translit">/uː/</div>
+                            <div class="pair-meaning">(como español)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">ö</span>
+                            <div class="pair-translit">/øː/</div>
+                            <div class="pair-meaning">(öl - cerveza)</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">y</span>
+                            <div class="pair-translit">/yː/</div>
+                            <div class="pair-meaning">(otro sonido)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">ö</span>
+                            <div class="pair-translit">/øː/</div>
+                            <div class="pair-meaning">(söt - dulce)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>🎧 LABORATORIO: Identifica la vocal</h4>
+                    <p><strong>Ejercicio 1A:</strong> ¿Qué vocal escuchas? (simulación)</p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'correct')">A) å (como en "båt")</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">B) a (española)</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">C) o (española)</span>
+                    </div>
+                    <p><strong>Ejercicio 1B:</strong> ¿Cuál es el sonido de "ö"?</p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">A) Como "o" española</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">B) Como "e" española</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'correct')">C) E con labios redondeados ✓</span>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>💡 TRUCO PARA Ö:</strong> Di una "e" española larga (eeee). Sin cambiar la posición de la lengua, redondea los labios como si fueras a decir "o". ¡Ese es el sonido exacto de "ö"!
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ACTIVIDAD 2: EL SONIDO SJ (SJ-LJUDET) ===== -->
+        <div class="actividad" id="act2">
+            <div class="act-header act2">
+                <div class="act-num">2</div>
+                <div class="act-title">
+                    <h3>🌀 EL SONIDO SJ (SJ-LJUDET)</h3>
+                    <p>El sonido más característico del sueco · Rasposo y profundo</p>
+                </div>
+            </div>
+            <div class="act-body">
+                <div class="sound-card">
+                    <div class="sound-title">El sonido "SJ" (sj-ljudet) - /ɧ/</div>
+                    <p>Este sonido es único del sueco. No es una simple "sh" inglesa. Es más profundo, rasposo, producido en la parte trasera de la boca.</p>
+                    <div class="sound-desc">
+                        <div>
+                            <span class="swedish-example">SJ</span>
+                            <p><strong>Descripción:</strong> Fricativa velar sorda con labialización</p>
+                            <p><strong>Como en:</strong> El sonido de enfadar a un gato, o aire escapando de una llanta</p>
+                            <p><strong>Ejemplos:</strong> sjö (lago), sjuk (enfermo), stjärna (estrella)</p>
+                        </div>
+                        <div>
+                            <p><strong>🔬 Articulación:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li>Lengua: Eleva la parte trasera hacia el paladar blando (como para decir "k")</li>
+                                <li>Labios: Ligeramente redondeados y proyectados</li>
+                                <li>Flujo de aire: Turbulento, rasposo, continuo</li>
+                                <li>Voz: Sordo (sin vibración de cuerdas vocales)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin: 30px 0 15px;">📝 Grafías que producen el sonido SJ</h4>
+                <table class="letter-table">
+                    <thead>
+                        <tr>
+                            <th>Grafía</th>
+                            <th>Ejemplo</th>
+                            <th>Pronunciación</th>
+                            <th>Significado</th>
+                            <th>Nota</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="swedish-letter">sj</span></td><td>sjö</td><td class="ipa">/ɧøː/</td><td>lago</td><td>La grafía más común</td></tr>
+                        <tr><td><span class="swedish-letter">sk</span> + e/i/ö/y</td><td>skön</td><td class="ipa">/ɧøːn/</td><td>hermoso</td><td>Ante vocal suave</td></tr>
+                        <tr><td><span class="swedish-letter">stj</span></td><td>stjärna</td><td class="ipa">/ɧɛːɳa/</td><td>estrella</td><td>Grupo fijo</td></tr>
+                        <tr><td><span class="swedish-letter">sch</span></td><td>schack</td><td class="ipa">/ɧakː/</td><td>ajedrez</td><td>Préstamos</td></tr>
+                        <tr><td><span class="swedish-letter">-sion</span></td><td>station</td><td class="ipa">/staˈɧuːn/</td><td>estación</td><td>En sufijos</td></tr>
+                    </tbody>
+                </table>
+
+                <h4 style="margin: 30px 0 15px;">🔀 Pares mínimos: SJ vs otros sonidos</h4>
+                <div class="pair-grid">
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">sju</span>
+                            <div class="pair-translit">/ɧʉː/</div>
+                            <div class="pair-meaning">siete</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">su</span>
+                            <div class="pair-translit">/sʉː/</div>
+                            <div class="pair-meaning">(palabra rara)</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">själ</span>
+                            <div class="pair-translit">/ɧɛːl/</div>
+                            <div class="pair-meaning">alma</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">skäl</span>
+                            <div class="pair-translit">/ɧɛːl/</div>
+                            <div class="pair-meaning">razón</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">skjuta</span>
+                            <div class="pair-translit">/ɧʉːta/</div>
+                            <div class="pair-meaning">disparar</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">skuta</span>
+                            <div class="pair-translit">/skʉːta/</div>
+                            <div class="pair-meaning">(tipo de barco)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="candle-test">
+                    <h4>🕯️ PRUEBA DE LA VELA (para el sonido SJ)</h4>
+                    <p><strong>Instrucción:</strong> Enciende una vela. Pronuncia el sonido "SJ" sueco. A diferencia de "sh" inglesa (que mueve la llama), el sonido SJ apenas debe moverla, porque el flujo de aire es más difuso y turbulento.</p>
+                    <div class="option-group">
+                        <span class="candle-btn" onclick="alert('¡Correcto! El sonido SJ apenas mueve la llama.')">SJ (sueco) - llama quieta ✓</span>
+                        <span class="candle-btn" onclick="alert('Incorrecto. La SH inglesa mueve la llama.')">SH (inglés) - llama se mueve</span>
+                    </div>
+                </div>
+
+                <div class="tip warning">
+                    <strong>⚠️ ERROR COMÚN:</strong> No pronuncies el sonido SJ como una "sh" inglesa. Para hispanohablantes, suena como una mezcla entre "sh" y la "j" española, pero más profundo. Practica diciendo "sh" mientras levantas la parte trasera de la lengua.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ACTIVIDAD 3: LOS SONIDOS TJ/KJ ===== -->
+        <div class="actividad" id="act3">
+            <div class="act-header act3">
+                <div class="act-num">3</div>
+                <div class="act-title">
+                    <h3>✨ LOS SONIDOS TJ / KJ (TJ- & KJ-LJUDET)</h3>
+                    <p>La "sh" suave · Como una "h" muy aspirada</p>
+                </div>
+            </div>
+            <div class="act-body">
+                <div class="sound-card">
+                    <div class="sound-title">El sonido "TJ/KJ" - /ɕ/</div>
+                    <p>Este sonido es más suave y delantero que el SJ. Se parece a la "ch" suave del alemán (ich) o a la "h" muy aspirada en inglés "huge".</p>
+                    <div class="sound-desc">
+                        <div>
+                            <span class="swedish-example">TJ</span>
+                            <p><strong>Descripción:</strong> Fricativa palatal sorda</p>
+                            <p><strong>Como en:</strong> Inglés "huge" (aspiración fuerte), alemán "ich"</p>
+                            <p><strong>Ejemplos:</strong> tjena (hola), kjol (falda), kök (cocina)</p>
+                        </div>
+                        <div>
+                            <p><strong>🔬 Articulación:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li>Lengua: Cuerpo de la lengua elevado hacia el paladar duro</li>
+                                <li>Labios: Estirados, no redondeados</li>
+                                <li>Flujo de aire: Rápido, turbulento, "silbante"</li>
+                                <li>Voz: Sordo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin: 30px 0 15px;">📝 Grafías que producen el sonido TJ/KJ</h4>
+                <table class="letter-table">
+                    <thead>
+                        <tr>
+                            <th>Grafía</th>
+                            <th>Ejemplo</th>
+                            <th>Pronunciación</th>
+                            <th>Significado</th>
+                            <th>Nota</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="swedish-letter">tj</span></td><td>tjena</td><td class="ipa">/ɕeːna/</td><td>hola (informal)</td><td>Muy común</td></tr>
+                        <tr><td><span class="swedish-letter">kj</span></td><td>kjol</td><td class="ipa">/ɕuːl/</td><td>falda</td><td>Menos común</td></tr>
+                        <tr><td><span class="swedish-letter">k</span> + e/i/ö/y</td><td>kök</td><td class="ipa">/ɕøːk/</td><td>cocina</td><td>¡Importante!</td></tr>
+                        <tr><td><span class="swedish-letter">k</span> + j</td><td>kjol</td><td class="ipa">/ɕuːl/</td><td>falda</td><td>Variante</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="tip">
+                    <strong>💡 TRUCO PARA TJ:</strong> Coloca la lengua como si fueras a decir "ch" (como en "chico"), pero en lugar de ocluir, deja pasar el aire suavemente. Debe sonar como una "h" muy aspirada.
+                </div>
+
+                <h4 style="margin: 30px 0 15px;">🔀 Pares mínimos: SJ vs TJ (la diferencia clave)</h4>
+                <div class="pair-grid">
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">sju</span>
+                            <div class="pair-translit">/ɧʉː/</div>
+                            <div class="pair-meaning">siete (SJ)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">tju</span>
+                            <div class="pair-translit">/ɕʉː/</div>
+                            <div class="pair-meaning">(tjuv - ladrón)</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">själ</span>
+                            <div class="pair-translit">/ɧɛːl/</div>
+                            <div class="pair-meaning">alma (SJ)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">käl</span>
+                            <div class="pair-translit">/ɕɛːl/</div>
+                            <div class="pair-meaning">(käl - ternero)</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">skön</span>
+                            <div class="pair-translit">/ɧøːn/</div>
+                            <div class="pair-meaning">hermoso (SJ)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">kön</span>
+                            <div class="pair-translit">/ɕøːn/</div>
+                            <div class="pair-meaning">género (TJ)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>🎤 LABORATORIO: Distingue SJ de TJ</h4>
+                    <p><strong>Ejercicio 3A:</strong> ¿Cuál es el sonido más profundo y rasposo?</p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'correct')">A) SJ (sj-ljudet) ✓</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">B) TJ (tj-ljudet)</span>
+                    </div>
+                    <p><strong>Ejercicio 3B:</strong> ¿Cómo se pronuncia "kök" (cocina)?</p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">A) /køːk/ (k dura)</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'correct')">B) /ɕøːk/ (tj suave) ✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ACTIVIDAD 4: PARES MÍNIMOS COMBINADOS ===== -->
+        <div class="actividad" id="act4">
+            <div class="act-header act4">
+                <div class="act-num">4</div>
+                <div class="act-title">
+                    <h3>⚖️ PARES MÍNIMOS COMBINADOS</h3>
+                    <p>Vocales + consonantes · El desafío total</p>
+                </div>
+            </div>
+            <div class="act-body">
+                <p>Ahora combinamos las vocales (Å, Ä, Ö) con los sonidos especiales (SJ, TJ). Estos pares muestran cómo un solo sonido puede cambiar completamente el significado.</p>
+
+                <h4 style="margin: 30px 0 15px;">🔀 Pares con Å/Ä/Ö + SJ/TJ</h4>
+                <div class="pair-grid">
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">så</span>
+                            <div class="pair-translit">/soː/</div>
+                            <div class="pair-meaning">así / entonces</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">sjå</span>
+                            <div class="pair-translit">/ɧoː/</div>
+                            <div class="pair-meaning">trabajo duro</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">sä</span>
+                            <div class="pair-translit">/sɛː/</div>
+                            <div class="pair-meaning">(verbo decir)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">själ</span>
+                            <div class="pair-translit">/ɧɛːl/</div>
+                            <div class="pair-meaning">alma</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">sö</span>
+                            <div class="pair-translit">/søː/</div>
+                            <div class="pair-meaning">(söka - buscar)</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">sjö</span>
+                            <div class="pair-translit">/ɧøː/</div>
+                            <div class="pair-meaning">lago</div>
+                        </div>
+                    </div>
+                    <div class="pair-card">
+                        <div class="pair-item">
+                            <span class="pair-swedish">tå</span>
+                            <div class="pair-translit">/toː/</div>
+                            <div class="pair-meaning">dedo del pie</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="pair-item">
+                            <span class="pair-swedish">tjå</span>
+                            <div class="pair-translit">/ɕoː/</div>
+                            <div class="pair-meaning">(tjå - jerga)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tongue-twister">
+                    <div class="tongue-sw">Sju sjösjuka sjömän</div>
+                    <div class="tongue-meaning">Siete marineros mareados</div>
+                    <p class="ipa" style="margin-top: 10px;">/ɧʉː ɧøːɧʉːka ɧøːmɛn/</p>
+                    <p><small>Clásico trabalenguas sueco para practicar SJ</small></p>
+                    <div style="margin-top: 15px;">
+                        <span class="option-btn" onclick="alert('¡Inténtalo! Sju sjösjuka sjömän... La clave es mantener el sonido SJ consistente.')">Practicar ahora</span>
+                    </div>
+                </div>
+
+                <div class="tongue-twister">
+                    <div class="tongue-sw">Kök i köket</div>
+                    <div class="tongue-meaning">Cocina en la cocina</div>
+                    <p class="ipa" style="margin-top: 10px;">/ɕøːk iː ɕøːkɛt/</p>
+                    <p><small>Práctica de TJ (k delante de ö)</small></p>
+                </div>
+
+                <div class="tongue-twister">
+                    <div class="tongue-sw">Tjena, tjejer! Tycker ni om tjära?</div>
+                    <div class="tongue-meaning">¡Hola, chicas! ¿Os gusta el alquitrán?</div>
+                    <p class="ipa" style="margin-top: 10px;">/ɕeːna ɕɛjɛr tʏkɛr niː ɔm ɕɛːra/</p>
+                </div>
+
+                <div class="lab-box">
+                    <h4>🎧 LABORATORIO COMBINADO</h4>
+                    <p><strong>Ejercicio 4A:</strong> ¿Cuál es la diferencia entre "sjö" y "kö"?</p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">A) El sonido de la vocal</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'correct')">B) SJ profundo vs TJ suave ✓</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">C) La longitud vocálica</span>
+                    </div>
+                    <p><strong>Ejercicio 4B:</strong> ¿Qué palabra significa "lago"?</p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'correct')">A) sjö ✓</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">B) kö</span>
+                        <span class="option-btn" onclick="marcarRespuesta(this, 'incorrect')">C) skö</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ACTIVIDAD 5: LABORATORIO DE PRONUNCIACIÓN ===== -->
+        <div class="actividad" id="act5">
+            <div class="act-header act5">
+                <div class="act-num">5</div>
+                <div class="act-title">
+                    <h3>🧪 LABORATORIO DE PRONUNCIACIÓN</h3>
+                    <p>Corrección de errores comunes para hispanohablantes</p>
+                </div>
+            </div>
+            <div class="act-body">
+                <h4 style="color: #1a7a5c; margin-bottom: 20px;">❌ Errores típicos de hispanohablantes y cómo corregirlos</h4>
+
+                <table class="letter-table">
+                    <thead>
+                        <tr>
+                            <th>Error común</th>
+                            <th>Pronunciación incorrecta</th>
+                            <th>Pronunciación correcta</th>
+                            <th>Ejercicio de corrección</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pronunciar Å como "o" española</td>
+                            <td>"ol" para "ål"</td>
+                            <td>/oːl/ más abierto, profundo</td>
+                            <td>Di "o" y luego abre más la boca, como "oa" pero rápido</td>
+                        </tr>
+                        <tr>
+                            <td>Pronunciar Ä como "e" española</td>
+                            <td>"eta" para "äta"</td>
+                            <td>/ɛːta/ más abierto</td>
+                            <td>Di "e" con la boca más abierta, como en inglés "egg"</td>
+                        </tr>
+                        <tr>
+                            <td>Pronunciar Ö como "o" o "e"</td>
+                            <td>"ol" para "öl"</td>
+                            <td>/øːl/ (e con labios redondeados)</td>
+                            <td>Di "e" y redondea los labios fuertemente</td>
+                        </tr>
+                        <tr>
+                            <td>Sonido SJ como "sh" inglesa</td>
+                            <td>"shö" para "sjö"</td>
+                            <td>/ɧøː/ (rasposo, profundo)</td>
+                            <td>Di "sh" mientras levantas la parte trasera de la lengua</td>
+                        </tr>
+                        <tr>
+                            <td>Sonido TJ como "ch" española</td>
+                            <td>"chena" para "tjena"</td>
+                            <td>/ɕeːna/ (aspirado, suave)</td>
+                            <td>Di una "h" muy fuerte, como "hhhena"</td>
+                        </tr>
+                        <tr>
+                            <td>Pronunciar "k" delante de e/i/ö/y como k dura</td>
+                            <td>"kök" como /køːk/</td>
+                            <td>/ɕøːk/ (tj suave)</td>
+                            <td>Recuerda: "k" + vocal suave = sonido TJ</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="candle-test" style="background: #1a7a5c; color: white;">
+                    <h4 style="color: #ffd966;">🔥 PRUEBA DE LA VELA COMPLETA</h4>
+                    <p><strong>Para sonidos aspirados (TJ):</strong> La llama debe moverse.</p>
+                    <p><strong>Para sonidos no aspirados (SJ):</strong> La llama debe permanecer quieta.</p>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                        <span class="candle-btn" style="background: #ffaa00;" onclick="alert('TJ: llama se mueve (aspirado)')">TJ (tjena)</span>
+                        <span class="candle-btn" style="background: #ffaa00;" onclick="alert('SJ: llama quieta (no aspirado)')">SJ (sjö)</span>
+                        <span class="candle-btn" style="background: #ffaa00;" onclick="alert('K antes de ö: como TJ, llama se mueve')">KÖK (cocina)</span>
+                    </div>
+                </div>
+
+                <h4 style="margin: 30px 0 15px; color: #1a7a5c;">🎯 EJERCICIO DE SOMBREADO (SHADOWING)</h4>
+                <p>Repite inmediatamente después de cada frase. Grábate y compara.</p>
+
+                <div style="background: #f0f9f0; padding: 20px; border-radius: 16px; margin: 20px 0;">
+                    <p><strong>Frase 1:</strong> <span class="swedish-example">Jag sjöng en sång i sjön</span></p>
+                    <p class="ipa">/jɑː ɧœŋ eːn sɔŋ iː ɧøːn/</p>
+                    <p><em>Canté una canción en el lago</em></p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="alert('Practica: Jag sjöng en sång i sjön. Concéntrate en los sonidos SJ.')">Repetir</span>
+                    </div>
+                </div>
+
+                <div style="background: #f0f9f0; padding: 20px; border-radius: 16px; margin: 20px 0;">
+                    <p><strong>Frase 2:</strong> <span class="swedish-example">Tjejen i köket tycker om kött</span></p>
+                    <p class="ipa">/ɕɛjɛn iː ɕøːkɛt tʏkɛr ɔm ɕœtː/</p>
+                    <p><em>La chica en la cocina gusta de la carne</em></p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="alert('Practica: Tjejen i köket tycker om kött. Todos los sonidos TJ.')">Repetir</span>
+                    </div>
+                </div>
+
+                <div style="background: #f0f9f0; padding: 20px; border-radius: 16px; margin: 20px 0;">
+                    <p><strong>Frase 3:</strong> <span class="swedish-example">Sju sköna sjuksköterskor sjöng</span></p>
+                    <p class="ipa">/ɧʉː ɧøːna ɧʉːkɧøːtɛrskɔr ɧœŋ/</p>
+                    <p><em>Siete hermosas enfermeras cantaron</em></p>
+                    <div class="option-group">
+                        <span class="option-btn" onclick="alert('¡El desafío final! Mezcla SJ en todas partes.')">Repetir</span>
+                    </div>
+                </div>
+
+                <div class="tip">
+                    <strong>📱 AUTOEVALUACIÓN:</strong> Graba tu voz leyendo estas frases. Escucha la grabación y compárala con hablantes nativos (puedes usar Forvo o YouTube). Marca tus progresos cada semana.
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SOLUCIONARIO ÉPICO ===== -->
+        <div class="solutions" id="solutions">
+            <h3>📌 SOLUCIONARIO OFICIAL · FACIT</h3>
+            <div class="sol-item"><strong>Actividad 1 (Å Ä Ö):</strong> Å = /oː/ (profundo, entre a/o). Ä = /ɛː/ (e abierta como en "egg"). Ö = /øː/ (e con labios redondeados). Ejercicio 1A: å. Ejercicio 1B: C (e con labios redondeados).</div>
+            <div class="sol-item"><strong>Actividad 2 (SJ):</strong> Sonido /ɧ/ - fricativa velar sorda, profunda, rasposa. No es "sh" inglesa. Se produce elevando la parte trasera de la lengua. Prueba de la vela: la llama NO debe moverse.</div>
+            <div class="sol-item"><strong>Actividad 3 (TJ/KJ):</strong> Sonido /ɕ/ - fricativa palatal sorda, suave, aspirada. Como "h" en "huge". "kök" se pronuncia /ɕøːk/, no /køːk/. Prueba de la vela: la llama SÍ debe moverse.</div>
+            <div class="sol-item"><strong>Actividad 4 (Pares mínimos):</strong> 4A: B (SJ profundo vs TJ suave). 4B: A (sjö). La diferencia entre "sjö" y "kö" es el sonido inicial (SJ vs TJ).</div>
+            <div class="sol-item"><strong>Actividad 5 (Corrección):</strong> Los errores más comunes son usar sonidos españoles. Para corregir: Å (abre más la boca), Ä (estíra los labios como sonrisa), Ö (redondea labios), SJ (eleva lengua atrás), TJ (aspira fuerte).</div>
+        </div>
+
+        <!-- ===== REFERENCIAS A LIBROS ===== -->
+        <div class="refs" id="refs">
+            <h2 style="color: var(--azul-sueco); font-size: 2.5em; margin-bottom: 30px;">📚 REFERENCIA A LIBROS · KÄLLOR</h2>
+
+            <div class="ref-card">
+                <h4>📘 Rivstart A1+A2 (Scherrer & Lindemalm)</h4>
+                <span class="ref-pages">Páginas 10-25: Introducción a la pronunciación</span>
+                <p><strong>Capítulo 1 (pp. 10-15):</strong> Primer contacto con Å, Ä, Ö. Ejercicios de escucha con palabras básicas: "hej", "tack", "ursäkta".</p>
+                <p><strong>Sección "Uttal" (pp. 18-22):</strong> Explicación de los sonidos SJ y TJ con ejemplos auditivos. Incluye ejercicios de pares mínimos.</p>
+                <p><strong>CD de audio:</strong> Pistas 2-5 dedicadas exclusivamente a la pronunciación de las vocales suecas.</p>
+            </div>
+
+            <div class="ref-card">
+                <h4>📗 Form i fokus (A1- B2) - Serie completa</h4>
+                <span class="ref-pages">Sección de fonética: pp. 8-35</span>
+                <p><strong>Form i fokus A (pp. 8-12):</strong> Tablas comparativas de vocales suecas con explicación articulatoria detallada. Especial atención a la diferencia entre /o/ y /å/.</p>
+                <p><strong>Capítulo de consonantes (pp. 20-28):</strong> Los sonidos fricativos suecos: sj, tj, sk, stj. Diagramas de posición de la lengua.</p>
+                <p><strong>Ejercicios de transcripción fonética (pp. 30-35):</strong> Práctica con IPA para hispanohablantes.</p>
+            </div>
+
+            <div class="ref-card">
+                <h4>📙 Svenska för spansktalande (Ullman & Diaz)</h4>
+                <span class="ref-pages">Capítulo 1: "Uttal" (pp. 1-20)</span>
+                <p><strong>Diseñado específicamente para hispanohablantes.</strong> Explica las diferencias entre el sistema vocálico español (5 vocales) y el sueco (9 vocales).</p>
+                <p><strong>Páginas 5-10:</strong> Ejercicios comparativos: a/å, e/ä, o/ö, u/y. Consejos para evitar la interferencia del español.</p>
+                <p><strong>Páginas 12-18:</strong> Los sonidos SJ y TJ comparados con sonidos del español (j, ch, sh). Incluye ejercicios de repetición.</p>
+                <p><strong>CD de audio:</strong> Grabaciones de hablantes nativos con velocidad lenta para principiantes.</p>
+            </div>
+
+            <div class="ref-card">
+                <h4>🎧 Simple Swedish Podcast (Fredrika)</h4>
+                <span class="ref-pages">Episodios recomendados</span>
+                <p><strong>Episodio 1: "Svenska alfabetet"</strong> - Pronunciación de las letras suecas, especial atención a Å, Ä, Ö.</p>
+                <p><strong>Episodio 3: "Uttal: SJ-ljudet"</strong> - Explicación detallada del sonido más difícil del sueco, con ejemplos y práctica.</p>
+                <p><strong>Episodio 4: "Tjena! TJ-ljudet"</strong> - El sonido TJ en contexto cotidiano. Muy útil para hispanohablantes.</p>
+                <p><strong>Episodio 10: "Tongue twisters"</strong> - Trabalenguas suecos para practicar todos los sonidos.</p>
+            </div>
+
+            <h3 style="margin-top: 40px; color: var(--azul-sueco);">▶️ RECURSOS MULTIMEDIA (SIMULADOS)</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <a href="#" class="yt-link" style="background: #c4302b;">🔴 YouTube: "Swedish pronunciation: Å, Ä, Ö"</a>
+                <a href="#" class="yt-link" style="background: #c4302b;">🔴 YouTube: "The SJ sound in Swedish"</a>
+                <a href="#" class="yt-link" style="background: #c4302b;">🔴 YouTube: "TJ sound - Tjena, kjol, kök"</a>
+                <a href="#" class="yt-link" style="background: #005a9c;">📱 App: "Say It In Swedish"</a>
+                <a href="#" class="yt-link" style="background: #4caf50;">🌐 Forvo: Búsqueda de palabras suecas</a>
+            </div>
+
+            <div class="tip" style="margin-top: 30px;">
+                <strong>🎯 PLAN DE ESTUDIO CON LIBROS:</strong> Usa <em>Rivstart</em> para práctica diaria (30 min), <em>Form i fokus</em> para comprensión profunda los fines de semana, y <em>Svenska för spansktalande</em> para resolver dudas específicas de hispanohablantes. Complementa con el <em>Simple Swedish Podcast</em> en el coche o haciendo ejercicio.
+            </div>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <p style="font-size: 1.3em; color: white; margin-bottom: 20px;">🇸🇪 <strong style="color: var(--amarillo-sueco);">LYCKA TILL!</strong> 🇸🇪</p>
+            <p>¡Buena suerte aprendiendo sueco! Has completado la introducción a la fonética sueca: Å, Ä, Ö, SJ, TJ, KJ.</p>
+            <p style="margin-top: 20px;">Recuerda: la práctica diaria de 15 minutos es mejor que 2 horas una vez por semana. Grábate y escúchate.</p>
+            <p style="margin-top: 30px; color: #777;">© 2026 · Instituto de Lenguas Nórdicas · "Sverige är vackert"</p>
+        </div>
+
+    </div> <!-- end main-content -->
+</div> <!-- end master-container -->
+
+<script>
+    function marcarRespuesta(elemento, resultado) {
+        // Remover clases previas del grupo
+        const grupo = elemento.parentElement;
+        const botones = grupo.querySelectorAll('.option-btn');
+        botones.forEach(btn => {
+            btn.classList.remove('correct', 'incorrect');
+        });
+        
+        // Añadir clase según resultado
+        if (resultado === 'correct') {
+            elemento.classList.add('correct');
+            alert('✓ Bra! (¡Correcto!)');
+        } else {
+            elemento.classList.add('incorrect');
+            alert('✗ Försök igen. (Inténtalo de nuevo. Revisa la explicación.)');
+        }
+        
+        // Feedback visual adicional
+        elemento.style.transform = 'scale(0.95)';
+        setTimeout(() => elemento.style.transform = '', 200);
+    }
+
+    // Smooth scroll para navegación
+    document.querySelectorAll('.nav-float a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Efecto de clic para botones de vela
+    document.querySelectorAll('.candle-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => this.style.transform = '', 200);
+        });
+    });
+
+    // Animación de badges
+    document.querySelectorAll('.badge').forEach(badge => {
+        badge.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+        });
+    });
+</script>
+
+</body>
+</html>
